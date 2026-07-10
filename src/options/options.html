@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X Intentional Use 設定</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>X Intentional Use</h1>
+      <p class="lead">
+        ホームタイムラインやおすすめなど、X 側が自動選定して提示する情報だけを遮断します。
+        検索・プロフィール・通知・ブックマークなどの能動的な利用はそのまま使えます。
+      </p>
+
+      <section>
+        <label class="row master">
+          <input type="checkbox" id="enabled" />
+          <span>拡張機能を有効にする</span>
+        </label>
+      </section>
+
+      <section id="detail">
+        <h2>遮断する対象</h2>
+        <label class="row">
+          <input type="checkbox" id="blockHomeTimeline" />
+          <span>ホームタイムライン</span>
+        </label>
+        <label class="row">
+          <input type="checkbox" id="blockTrends" />
+          <span>トレンド</span>
+        </label>
+        <label class="row">
+          <input type="checkbox" id="blockWhoToFollow" />
+          <span>おすすめユーザー・フォロー候補</span>
+        </label>
+        <label class="row">
+          <input type="checkbox" id="blockRelated" />
+          <span>関連投稿・もっと見つける</span>
+        </label>
+        <label class="row">
+          <input type="checkbox" id="blockAds" />
+          <span>広告・プロモーション投稿</span>
+        </label>
+
+        <h2>その他</h2>
+        <label class="row">
+          <input type="checkbox" id="disableAutoplay" />
+          <span>動画の自動再生を無効にする</span>
+        </label>
+        <label class="row">
+          <input type="checkbox" id="showPlaceholder" />
+          <span>ホームに遮断メッセージを表示する</span>
+        </label>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

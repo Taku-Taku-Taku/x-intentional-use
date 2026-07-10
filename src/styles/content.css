@@ -1,0 +1,17 @@
+/* document_start で注入される静的スタイル。
+   非表示は属性で切り替えるため、拡張無効化や設定変更で確実に復元できる。 */
+
+[data-xiu-hidden="true"] {
+  display: none !important;
+}
+
+.xiu-placeholder {
+  margin: 12px 16px;
+  padding: 16px 20px;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: inherit;
+  background: rgba(127, 127, 127, 0.08);
+}

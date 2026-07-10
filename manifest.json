@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "X Intentional Use",
+  "version": "1.0.0",
+  "description": "X.com の受動的なタイムライン閲覧・おすすめ・トレンド・広告を遮断し、能動的な利用だけを許可する拡張機能。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["src/content/main.js"],
+      "css": ["src/styles/content.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/content/*.js", "src/shared/*.js"],
+      "matches": ["https://x.com/*", "https://twitter.com/*"]
+    }
+  ],
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  }
+}
