@@ -4,13 +4,11 @@ This file records the working assumptions and checks to complete before starting
 
 ## Explicit Constraints
 
-- Do not read `prompt.md` unless the user later gives explicit permission.
-- Treat any requirement that only exists in `prompt.md` as unknown for now.
 - Keep implementation changes scoped to the request that is actually visible in the conversation or in files that are intentionally inspected.
 
 ## Before Implementing
 
-1. Inspect the repository structure without opening `prompt.md`.
+1. Inspect the repository structure.
 2. Identify the intended entry points, build/test commands, and existing conventions from visible files.
 3. Check `git status` before editing so unrelated user changes are not overwritten.
 4. If requirements are ambiguous and cannot be inferred safely from visible files, ask a concise follow-up question instead of guessing.
