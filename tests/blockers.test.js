@@ -1,6 +1,7 @@
 // DOM 遮断ロジックのテスト（prompt.md §15）。jsdom で fixture を組み立てる。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { applyBlocks } from '../src/content/blockers.js';
 import { Screen } from '../src/content/route-detector.js';
@@ -163,4 +164,53 @@ test('サイドバー: blockTrends=false ならトレンドを残す', () => {
   `);
   applyBlocks(doc, Screen.SEARCH, settings({ blockTrends: false }));
   assert.equal(isHidden(doc.getElementById('trends')), false);
+});
+
+// 実際に保存した X の検索結果ページを使った回帰テスト。
+// Today's News・トレンド・おすすめユーザーは遮断し、検索フィルターと結果は残す。
+// フィクスチャ HTML は第三者の公開投稿を含むため公開リポジトリには含めない。
+// ローカルに置いた場合のみ実行し、無ければ skip する。
+const FIXTURE = new URL('./オルセー美術館 - Search _ X.html', import.meta.url);
+const fixtureAvailable = fs.existsSync(FIXTURE);
+
+test('実ファイル: Today’s News と各推薦を遮断し検索フィルター/結果は残す', {
+  skip: fixtureAvailable ? false : 'ローカルフィクスチャ未配置のため skip',
+}, () => {
+  const html = fs.readFileSync(FIXTURE, 'utf8');
+  const doc = new JSDOM(html).window.document;
+  const hiddenDeep = (el) => {
+    let cur = el;
+    while (cur) {
+      if (cur.getAttribute && cur.getAttribute('data-xiu-hidden') === 'true') return true;
+      cur = cur.parentElement;
+    }
+    return false;
+  };
+  const heading = (re) =>
+    [...doc.querySelectorAll('h1, h2')].find((h) => re.test(h.textContent));
+
+  applyBlocks(doc, Screen.SEARCH, settings());
+
+  // 遮断されるべき
+  assert.equal(hiddenDeep(heading(/Today.s News/i)), true, "Today's News");
+  assert.equal(hiddenDeep(heading(/What.s happening/i)), true, 'トレンド');
+  assert.equal(hiddenDeep(doc.querySelector('[data-testid="trend"]')), true, 'trend');
+  assert.equal(hiddenDeep(doc.querySelector('[data-testid="UserCell"]')), true, 'おすすめユーザー');
+  assert.equal(
+    hiddenDeep(doc.querySelector('[data-testid="whoToFollowSspAd"]')),
+    true,
+    'sspAd広告'
+  );
+
+  // 残すべき（能動的操作・検索結果）
+  assert.equal(hiddenDeep(heading(/Search filters/i)), false, '検索フィルター見出し');
+  assert.equal(hiddenDeep(doc.querySelector('[role="radiogroup"]')), false, '検索フィルター');
+  assert.equal(
+    hiddenDeep(doc.querySelector('[data-testid="searchFiltersAdvancedSearch"]')),
+    false,
+    '高度な検索'
+  );
+  const tweets = [...doc.querySelectorAll('[data-testid="primaryColumn"] [data-testid="tweet"]')];
+  assert.ok(tweets.length > 0, '検索結果の投稿が存在する');
+  assert.equal(tweets.filter(hiddenDeep).length, 0, '検索結果は残す');
 });

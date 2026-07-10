@@ -1,3 +1,7 @@
 node_modules/
 *.log
 .DS_Store
+
+# 保存済み X ページのフィクスチャ（第三者の公開投稿を含むため非公開）
+tests/*.html
+tests/**/*_files/

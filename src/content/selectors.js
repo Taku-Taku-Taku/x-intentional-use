@@ -12,6 +12,13 @@ export const S = {
   trend: '[data-testid="trend"]',
   // プロモーション（広告）投稿のトラッキングラッパ
   promoted: '[data-testid="placementTracking"]',
+  // サイドバーの「Today's News」記事（news_sidebar_article_<id>）
+  newsArticle: '[data-testid^="news_sidebar_article"]',
+  // サイドバーの「おすすめユーザー」広告枠
+  sspAd: '[data-testid="whoToFollowSspAd"]',
+  // 能動的操作に必要で残すべき要素（検索欄・検索フィルター）
+  keep:
+    '[data-testid="SearchBox_Search_Input"], [role="radiogroup"], [data-testid="searchFiltersAdvancedSearch"]',
   searchInput: '[data-testid="SearchBox_Search_Input"]',
   // 投稿入力欄（tweetTextarea_0 など）。ホーム遮断時に壊さないための目印。
   composer: '[data-testid^="tweetTextarea_"]',

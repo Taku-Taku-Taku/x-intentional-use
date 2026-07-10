@@ -68,23 +68,42 @@ function blockInlineRecommendations(root) {
   return n;
 }
 
-// 右サイドバー（prompt.md §4.3）。検索欄は残す。
+// サイドバー内で marker を含む「セクション」を求める。
+// 検索欄・検索フィルターなど残すべき要素(S.keep)を巻き込む一歩手前まで上り、
+// トレンド/ニュース/おすすめが同じ外枠に同居していても個別に切り出せるようにする。
+function sidebarSection(marker, sb) {
+  let el = marker;
+  while (el.parentElement && el.parentElement !== sb) {
+    // 親が残すべき要素を含む＝ここがセクションの並ぶ階層。これ以上は上らない。
+    if (el.parentElement.querySelector(S.keep)) break;
+    el = el.parentElement;
+  }
+  // セクション自身が残すべき要素を含むなら誤爆防止で対象外にする
+  if (el === sb || el.querySelector(S.keep)) return null;
+  return el;
+}
+
+// 右サイドバー（prompt.md §4.3）。検索欄・検索フィルターは残す。
 function blockSidebar(root, settings) {
   const sb = root.querySelector(S.sidebarColumn);
   if (!sb) return 0;
   let n = 0;
 
+  const hideSection = (marker) => {
+    const section = sidebarSection(marker, sb);
+    return section ? hide(section) : 0;
+  };
+
   if (settings.blockTrends) {
-    sb.querySelectorAll(S.trend).forEach((t) => {
-      const section = t.closest('[aria-label]') || t.parentElement;
-      n += hide(section);
-    });
+    // トレンドと「Today's News」ニュース枠
+    sb.querySelectorAll(S.trend).forEach((t) => { n += hideSection(t); });
+    sb.querySelectorAll(S.newsArticle).forEach((a) => { n += hideSection(a); });
   }
   if (settings.blockWhoToFollow) {
-    sb.querySelectorAll(S.userCell).forEach((u) => {
-      const section = u.closest('[aria-label]') || u.parentElement;
-      n += hide(section);
-    });
+    sb.querySelectorAll(S.userCell).forEach((u) => { n += hideSection(u); });
+  }
+  if (settings.blockAds) {
+    sb.querySelectorAll(S.sspAd).forEach((a) => { n += hideSection(a); });
   }
   return n;
 }
