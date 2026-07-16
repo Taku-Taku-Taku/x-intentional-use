@@ -189,7 +189,7 @@ export function applyBlocks(root, screen, settings) {
       if (settings.blockAds) blockPromoted(root);
       if (settings.blockWhoToFollow) blockInlineRecommendations(root);
       blockSidebar(root, settings);
-      if (settings.blockHomeTimeline) blockHome(primary, settings);
+      if (settings.blockHomeTimeline) blockHome(primary, { ...settings, showPlaceholder: false });
     }
     return { screen, hidden: 0, cleared: 0 };
   }
