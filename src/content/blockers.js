@@ -181,6 +181,11 @@ function blockStatusRelated(primary) {
  * @returns {{screen:string, hidden:number, cleared:number}}
  */
 export function applyBlocks(root, screen, settings) {
+  // COMPOSE は既存画面に重なるモーダル。下層のブロック状態を維持したまま何もしない。
+  if (screen === Screen.COMPOSE) {
+    return { screen, hidden: 0, cleared: 0 };
+  }
+
   const cleared = unhideAll(root);
   removePlaceholders(root);
 
