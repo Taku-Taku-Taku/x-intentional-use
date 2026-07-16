@@ -181,8 +181,16 @@ function blockStatusRelated(primary) {
  * @returns {{screen:string, hidden:number, cleared:number}}
  */
 export function applyBlocks(root, screen, settings) {
-  // COMPOSE は既存画面に重なるモーダル。下層のブロック状態を維持したまま何もしない。
+  // COMPOSE は既存画面に重なるモーダル。
+  // unhideAll を呼ばず、新たに挿入されるセルも含めてブロックを継続する。
   if (screen === Screen.COMPOSE) {
+    if (settings.enabled) {
+      const primary = root.querySelector(S.primaryColumn) || root;
+      if (settings.blockAds) blockPromoted(root);
+      if (settings.blockWhoToFollow) blockInlineRecommendations(root);
+      blockSidebar(root, settings);
+      if (settings.blockHomeTimeline) blockHome(primary, settings);
+    }
     return { screen, hidden: 0, cleared: 0 };
   }
 
