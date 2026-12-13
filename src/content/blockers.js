@@ -3,7 +3,7 @@
 // document へ暗黙依存しないので jsdom を使ったテストからも呼べる。
 
 import { HIDDEN_ATTR, PLACEHOLDER_CLASS } from './constants.js';
-import { S, isRecommendationModule } from './selectors.js';
+import { S, isPromotedTweet, isRecommendationModule } from './selectors.js';
 import { Screen } from './route-detector.js';
 
 export const PLACEHOLDER_TEXT =
@@ -50,11 +50,21 @@ function insertPlaceholder(anchorParent) {
 // --- 全画面共通の遮断 ------------------------------------------------------
 
 // 広告・プロモーション投稿（prompt.md §4 各所）
+// placementTracking は通常投稿の動画にも付くため、それだけでは隠さない。
+// 動画付きの投稿（個別投稿ページの本体を含む）を誤って消さないようにする。
 function blockPromoted(root) {
   let n = 0;
-  root.querySelectorAll(S.promoted).forEach((el) => {
-    const cell = el.closest(S.cell) || el;
-    n += hide(cell);
+  const hideCellOf = (el) => hide(el.closest(S.cell) || el);
+
+  // 広告投稿：日時を持たない投稿
+  root.querySelectorAll(S.tweet).forEach((tweet) => {
+    if (isPromotedTweet(tweet)) n += hideCellOf(tweet);
+  });
+
+  // 投稿を含まない独立したプロモーション枠
+  root.querySelectorAll(S.placementTracking).forEach((el) => {
+    if (el.closest(S.tweet) || el.querySelector(S.tweet)) return;
+    n += hideCellOf(el);
   });
   return n;
 }
@@ -204,9 +214,16 @@ export function applyBlocks(root, screen, settings) {
   const primary = root.querySelector(S.primaryColumn) || root;
   let hidden = 0;
 
+  // 個別投稿ページ（共有リンク等で開いた投稿と返信）は、ユーザーが明示的に開いたもの。
+  // 中身から推測する遮断（広告・インライン推薦）は誤判定で本文を消しうるため、
+  // URL で判定して本文カラムには適用しない。サイドバーと関連投稿だけを遮断する。
+  const protectPrimary = screen === Screen.STATUS;
+
   // 全画面共通
-  if (settings.blockAds) hidden += blockPromoted(root);
-  if (settings.blockWhoToFollow) hidden += blockInlineRecommendations(root);
+  if (!protectPrimary) {
+    if (settings.blockAds) hidden += blockPromoted(root);
+    if (settings.blockWhoToFollow) hidden += blockInlineRecommendations(root);
+  }
   hidden += blockSidebar(root, settings);
 
   // 画面別

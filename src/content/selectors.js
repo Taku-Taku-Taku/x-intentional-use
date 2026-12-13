@@ -10,8 +10,11 @@ export const S = {
   tweet: '[data-testid="tweet"]',
   userCell: '[data-testid="UserCell"]',
   trend: '[data-testid="trend"]',
-  // プロモーション（広告）投稿のトラッキングラッパ
-  promoted: '[data-testid="placementTracking"]',
+  // インプレッション計測ラッパ。広告投稿を包むほか、通常投稿の動画プレイヤーにも
+  // 付くため、これ単体では広告と判定しない（isPromotedTweet を併用する）。
+  placementTracking: '[data-testid="placementTracking"]',
+  // 投稿日時。通常投稿には必ずあり、広告投稿には無い。
+  timestamp: 'time',
   // サイドバーの「Today's News」記事（news_sidebar_article_<id>）
   newsArticle: '[data-testid^="news_sidebar_article"]',
   // サイドバーの「おすすめユーザー」広告枠
@@ -25,6 +28,17 @@ export const S = {
   tablist: '[role="tablist"]',
   heading: 'h2[role="heading"]',
 };
+
+/**
+ * 投稿(article[data-testid="tweet"])が広告・プロモーションかを判定する。
+ * 広告には投稿日時(<time>)が無く、通常投稿・返信・引用元には必ずある。
+ * 「Ad / プロモーション」ラベルは表示言語に依存するため使わない。
+ * @param {Element} tweet
+ * @returns {boolean}
+ */
+export function isPromotedTweet(tweet) {
+  return !tweet.querySelector(S.timestamp);
+}
 
 /**
  * cellInnerDiv がインラインの「おすすめユーザー / フォロー候補」モジュールかを判定する。
