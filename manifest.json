@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "X Intentional Use",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "X.com の受動的なタイムライン閲覧・おすすめ・トレンド・広告を遮断し、能動的な利用だけを許可する拡張機能。",
   "permissions": ["storage"],
   "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
