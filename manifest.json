@@ -19,8 +19,8 @@
       "matches": ["https://x.com/*", "https://twitter.com/*"]
     }
   ],
-  "options_ui": {
-    "page": "src/options/options.html",
-    "open_in_tab": true
+  "action": {
+    "default_title": "X Intentional Use の設定",
+    "default_popup": "src/popup/popup.html"
   }
 }

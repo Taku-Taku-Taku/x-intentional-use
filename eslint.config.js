@@ -6,7 +6,7 @@ export default [
   { ignores: ['**/*_files/**', 'tests/**/*.html'] },
   js.configs.recommended,
   {
-    files: ['src/content/**/*.js', 'src/options/**/*.js', 'src/shared/**/*.js'],
+    files: ['src/content/**/*.js', 'src/popup/**/*.js', 'src/shared/**/*.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',

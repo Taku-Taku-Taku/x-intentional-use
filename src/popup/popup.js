@@ -1,4 +1,4 @@
-// 設定画面。チェックボックスと chrome.storage.sync を双方向に同期する。
+// 設定ポップアップ。チェックボックスと chrome.storage.sync を双方向に同期する。
 import { DEFAULTS, loadSettings, saveSettings } from '../shared/settings.js';
 
 const KEYS = Object.keys(DEFAULTS);
@@ -39,7 +39,7 @@ function bind() {
     });
   });
 
-  // 別タブでの変更を即時反映
+  // 他のウィンドウのポップアップ等での変更を即時反映
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'sync') render();
   });
